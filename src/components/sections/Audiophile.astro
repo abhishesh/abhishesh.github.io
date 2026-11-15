@@ -34,7 +34,7 @@ const sortedAudioGear = [...audioGear].sort(
 
   <h3 class="subsection-title">Audiophile Gear Setup</h3>
   <div class="table-wrapper">
-    <table>
+    <table class="gear-table">
       <thead>
         <tr>
           <th scope="col">Category</th>
@@ -45,7 +45,7 @@ const sortedAudioGear = [...audioGear].sort(
         {sortedAudioGear.map((row) => (
           <tr>
             <td>{row.data.category}</td>
-            <td>{row.data.equipment.join(', ')}</td>
+            <td data-label="Equipment">{row.data.equipment.join(', ')}</td>
           </tr>
         ))}
       </tbody>

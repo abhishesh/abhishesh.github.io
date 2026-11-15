@@ -55,8 +55,14 @@ const canonical = new URL(
               'catppuccin',
               'retro',
             ].includes(saved)
-          )
+          ) {
             document.documentElement.dataset.theme = saved;
+            const bg = getComputedStyle(document.documentElement)
+              .getPropertyValue('--bg')
+              .trim();
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta && bg) meta.setAttribute('content', bg);
+          }
         } catch {
           /* The default theme also works when storage is unavailable. */
         }
@@ -125,10 +131,21 @@ const canonical = new URL(
     <Navigation />
     <script>
       const select = document.querySelector<HTMLSelectElement>('#theme-select');
+      const syncThemeColor = () => {
+        const bg = getComputedStyle(document.documentElement)
+          .getPropertyValue('--bg')
+          .trim();
+        const meta = document.querySelector<HTMLMetaElement>(
+          'meta[name="theme-color"]',
+        );
+        if (meta && bg) meta.content = bg;
+      };
       if (select) {
         select.value = document.documentElement.dataset.theme || 'dark';
+        syncThemeColor();
         select.addEventListener('change', () => {
           document.documentElement.dataset.theme = select.value;
+          syncThemeColor();
           try {
             localStorage.setItem('theme', select.value);
           } catch {

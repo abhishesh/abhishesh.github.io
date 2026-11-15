@@ -8,7 +8,7 @@ import { deskEquipment } from '../../lib/content';
   <section class="homeoffice-section" aria-labelledby="desk-setup-heading">
     <h3 id="desk-setup-heading">Desk Setup</h3>
     <div class="table-wrapper">
-      <table>
+      <table class="gear-table">
         <thead>
           <tr>
             <th scope="col">Category</th>
@@ -19,7 +19,7 @@ import { deskEquipment } from '../../lib/content';
           {deskEquipment.map((row) => (
             <tr>
               <td>{row.data.category}</td>
-              <td>{row.data.equipment}</td>
+              <td data-label="Equipment">{row.data.equipment}</td>
             </tr>
           ))}
         </tbody>
