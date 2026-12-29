@@ -13,6 +13,21 @@ Personal portfolio for Abhishesh Sharma. Spacious, typographic, multi-theme stat
 
 ---
 
+## Two Designs
+
+A small header switch (`role="switch"`) sets `data-design` on `<html>` between `classic` (default, everything below) and `poster`; the choice persists in `localStorage` under `design`. Both share the same markup and content.
+
+**Poster** (`src/styles/poster.css`) replaces layout as well as colour:
+
+- **Colour planes.** Every section owns one flat, full-bleed colour, reused by its index row, navigation tab, and dedicated page. The eight classic palettes do not apply, so the appearance select is hidden.
+- **Type.** `'Archivo Variable'` (width axis): 62% width, heavy, uppercase display; normal width for prose.
+- **Layout.** The bento grid becomes full-width index rows. The dock becomes a left rail of colour tabs, or a bottom strip under `1000px`.
+- **Shape.** No radii, shadows, or glows. Filled boxes are links; outlined boxes are not.
+
+A new section needs a colour plane in `poster.css`.
+
+---
+
 ## Color Tokens
 
 All colors are CSS custom properties on `:root` (`dark` default) and `[data-theme="<name>"]` on `<html>`, defined in `src/styles/global.css`.

@@ -1,17 +1,21 @@
 ---
 import '@fontsource-variable/fustat';
+import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
+import '../styles/poster.css';
 import Navigation from '../components/Navigation.astro';
 import { socialLinks } from '../lib/content';
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  section?: string;
 }
 const {
   title,
   description = 'Chasing clicks, caffeine, colognes, crisp sound, and constant jaunts — while making data boringly reliable. The personal website of Abhishesh Sharma.',
   noindex = false,
+  section,
 } = Astro.props;
 const canonical = new URL(
   noindex ? '/404.html' : Astro.url.pathname,
@@ -42,7 +46,11 @@ const canonical = new URL(
     <meta name="twitter:description" content={description} />
     <script is:inline>
       (() => {
+        const root = document.documentElement;
+        root.dataset.design = 'classic';
         try {
+          if (localStorage.getItem('design') === 'poster')
+            root.dataset.design = 'poster';
           const saved = localStorage.getItem('theme');
           if (
             [
@@ -79,7 +87,7 @@ const canonical = new URL(
       })}
     />
   </head>
-  <body>
+  <body data-section={section}>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
@@ -88,8 +96,23 @@ const canonical = new URL(
         abhishesh<span class="accent">.</span>
       </a>
       <div class="theme-switcher">
-        <label for="theme-select">Appearance</label>
-        <select id="theme-select" aria-label="Choose theme">
+        <button
+          class="design-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Poster design"
+        >
+          Poster
+        </button>
+        <label class="theme-control" for="theme-select">
+          Appearance
+        </label>
+        <select
+          id="theme-select"
+          class="theme-control"
+          aria-label="Choose theme"
+        >
           {[
             'dark',
             'light',
@@ -132,7 +155,7 @@ const canonical = new URL(
     <script>
       const select = document.querySelector<HTMLSelectElement>('#theme-select');
       const syncThemeColor = () => {
-        const bg = getComputedStyle(document.documentElement)
+        const bg = getComputedStyle(document.body)
           .getPropertyValue('--bg')
           .trim();
         const meta = document.querySelector<HTMLMetaElement>(
@@ -140,6 +163,8 @@ const canonical = new URL(
         );
         if (meta && bg) meta.content = bg;
       };
+      // This module can run before the stylesheet has loaded.
+      window.addEventListener('load', syncThemeColor);
       if (select) {
         select.value = document.documentElement.dataset.theme || 'dark';
         syncThemeColor();
@@ -153,6 +178,33 @@ const canonical = new URL(
           }
         });
       }
+      const designToggle = document.querySelector('.design-toggle');
+      const syncDesignToggle = () =>
+        designToggle?.setAttribute(
+          'aria-checked',
+          String(document.documentElement.dataset.design === 'poster'),
+        );
+      syncDesignToggle();
+      designToggle?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const design = root.dataset.design === 'poster' ? 'classic' : 'poster';
+        const apply = () => {
+          root.dataset.design = design;
+          syncDesignToggle();
+          syncThemeColor();
+        };
+        if (
+          document.startViewTransition &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+          document.startViewTransition(apply);
+        else apply();
+        try {
+          localStorage.setItem('design', design);
+        } catch {
+          /* Keep the current choice for this page. */
+        }
+      });
     </script>
   </body>
 </html>

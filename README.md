@@ -28,6 +28,7 @@ The existing GitHub Pages workflow still builds `dist/` from `master`. DNS,
 - `src/lib/navigation.ts`: section names, URLs, and card summaries.
 - `src/layouts/Layout.astro`: metadata, shared shell, theme persistence, footer.
 - `src/styles/global.css`: responsive layout, eight palettes, and reduced motion.
+- `src/styles/poster.css`: the alternate “poster” design, switched from the header.
 - `public/pringles.html`: original published notebook, including embedded images.
 - `scripts/validate.mjs`: regression checks against the migration baseline.
 

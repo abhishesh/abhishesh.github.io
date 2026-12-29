@@ -16,6 +16,7 @@ const path = Astro.url.pathname;
     {sections.map((section) => (
       <a
         href={`/${section.slug}/`}
+        data-section={section.slug}
         aria-current={path === `/${section.slug}/` ? 'page' : undefined}
       >
         {section.title}
