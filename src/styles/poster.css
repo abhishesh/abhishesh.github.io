@@ -15,8 +15,7 @@
 }
 
 /* Colour planes */
-[data-design='poster']
-  :is(body, #projects, .bento-projects, [data-section='projects']) {
+[data-design='poster'] body {
   --bg: var(--marigold);
   --fg: var(--ink);
   --accent: var(--cobalt);
@@ -408,33 +407,6 @@
   line-height: 0.85;
 }
 [data-design='poster'] .stat-label {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-[data-design='poster'] .project-card {
-  border: 0;
-  border-radius: 0;
-  background: var(--ink);
-  color: #fff;
-}
-[data-design='poster'] .project-card:hover {
-  background: var(--cobalt);
-  color: #fff;
-  transform: none;
-}
-[data-design='poster'] .project-card :is(p, .eyebrow) {
-  color: inherit;
-}
-[data-design='poster'] .project-art {
-  --accent: var(--marigold);
-  --border: var(--marigold);
-}
-[data-design='poster'] .project-copy h3 {
-  font-size: 2rem;
-  line-height: 1.05;
-}
-[data-design='poster'] .text-link {
   font-size: 1.05rem;
   font-weight: 600;
 }

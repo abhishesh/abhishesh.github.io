@@ -41,7 +41,7 @@ All colors are CSS custom properties on `:root` (`dark` default) and `[data-them
 | `--muted` | Body prose, secondary labels, table cells |
 | `--border` | `1px` dividers, card borders, keycap shadows |
 | `--accent` | Interactive highlights, markers, eyebrows, focus rings |
-| `--glow` | Subtle ambient radial gradients (`.hero-glow`, featured bento cards, project art) |
+| `--glow` | Subtle ambient radial gradients (`.hero-glow`, featured bento cards) |
 
 ### Theme Palettes
 
@@ -63,7 +63,7 @@ All combinations of `--fg`, `--muted`, and `--accent` against `--bg`, `--surface
 ## Typography
 
 - **Primary Font:** `'Fustat Variable', system-ui, sans-serif` (self-hosted via `@fontsource-variable/fustat`).
-- **Monospace Accent:** `ui-monospace, monospace` (used for `.eyebrow`, `.explore-key`, and `.project-art` formula).
+- **Monospace Accent:** `ui-monospace, monospace` (used for `.eyebrow` and `.explore-key`).
 - **Base Size & Line Height:** `17px` (`16px` on mobile), `line-height: 1.7`.
 
 ### Scale
@@ -85,6 +85,6 @@ All combinations of `--fg`, `--muted`, and `--accent` against `--bg`, `--surface
 - **Container (`.shell`):** `width: min(100% - 6rem, 1120px)` (`calc(100% - 2rem)` under `640px`).
 - **Header (`.site-header`):** Wordmark + pill-styled `<select id="theme-select">` switcher that updates `data-theme`, `localStorage`, and `<meta name="theme-color">`.
 - **Hero (`.hero`):** Ambient `--glow` backdrop, status `.badge`, display typography, and skewed tactile `.keycap` social/explore links.
-- **Bento Grid (`.bento-grid`):** 4-column grid (`2` columns under `1000px`) linking to dedicated section routes (`/about/`, `/photography/`, `/audiophile/`, `/coffee/`, `/perfumes/`, `/desk-setup/`, `/travel/`, `/projects/`).
+- **Bento Grid (`.bento-grid`):** 4-column grid (`2` columns under `1000px`) linking to dedicated section routes (`/about/`, `/photography/`, `/audiophile/`, `/coffee/`, `/perfumes/`, `/desk-setup/`, `/travel/`).
 - **Responsive Tables (`.sound-summary`, `.photo-equipment`, `.gear-table`):** Standard horizontal tables on desktop; automatically transform into stacked, `data-label`-prefixed cards under `640px`.
 - **Floating Dock (`.dock`):** Fixed bottom navigation pill with `backdrop-filter: blur(12px)` and active route highlighting (`aria-current="page"`).

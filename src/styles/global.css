@@ -437,6 +437,9 @@ html:not([data-design]) .design-toggle {
     radial-gradient(ellipse at top right, var(--glow), transparent),
     var(--surface);
 }
+.bento-travel {
+  grid-column: span 2;
+}
 .home-content {
   max-width: 100%;
 }
@@ -700,71 +703,6 @@ td a {
   border-top: 1px solid var(--border);
   padding-top: 2rem;
 }
-.project-card {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
-  overflow: hidden;
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    transform 0.2s,
-    border-color 0.2s;
-}
-.project-card:hover {
-  background: var(--surface-hover);
-  border-color: var(--accent);
-  transform: translateY(-3px);
-}
-.project-art {
-  min-height: 250px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse, var(--glow), transparent);
-}
-.project-art > span {
-  position: absolute;
-  bottom: 1rem;
-  left: 1.5rem;
-  font:
-    0.8rem ui-monospace,
-    monospace;
-  color: var(--accent);
-}
-.saddle {
-  width: 180px;
-  height: 130px;
-  border: 1px solid var(--accent);
-  border-radius: 15% 70% 15% 70%;
-  transform: rotate(-25deg) skew(-15deg);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 12px,
-      var(--border) 13px 14px
-    ),
-    repeating-linear-gradient(0deg, transparent 0 12px, var(--border) 13px 14px);
-}
-.project-copy {
-  padding: 2rem;
-  align-self: center;
-}
-.project-copy h3 {
-  margin: 0.8rem 0;
-  line-height: 1.3;
-}
-.project-copy p {
-  font-size: 0.9rem;
-}
-.text-link {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-size: 0.85rem;
-}
 .site-footer {
   margin-top: 3rem;
   border-top: 1px solid var(--border);
@@ -969,15 +907,6 @@ td a {
     padding: 0.7rem;
     font-size: 0.85rem;
   }
-  .project-card {
-    grid-template-columns: 1fr;
-  }
-  .project-art {
-    min-height: 210px;
-  }
-  .project-copy {
-    padding: 1.4rem;
-  }
   .site-footer {
     grid-template-columns: 1fr;
     padding-bottom: 8rem;
@@ -1018,8 +947,7 @@ td a {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .bento-card:hover,
-  .project-card:hover {
+  .bento-card:hover {
     transform: none;
   }
 }

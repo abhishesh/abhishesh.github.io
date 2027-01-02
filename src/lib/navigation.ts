@@ -48,11 +48,4 @@ export const sections = [
     mark: '07',
     description: 'Around the world, one stamp at a time.',
   },
-  {
-    slug: 'projects',
-    id: 'projects',
-    title: 'Projects',
-    mark: '08',
-    description: 'Experiments in code and curiosity.',
-  },
 ] as const;

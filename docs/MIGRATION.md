@@ -1,5 +1,11 @@
 # Jestsee-inspired Astro migration
 
+> **Later change (2027-01-02):** the Projects section and the standalone notebook
+> (`/projects/` and its legacy HTML page) were removed. The record below
+> describes the site as originally migrated.
+> `migration-baseline.json` no longer lists the removed content, and tracks the
+> current audio gear. When editing a file it lists, update its text and hash there.
+
 ## Assessment and licensing
 
 Baseline: `e1621e570376a9482a3eeb8d1f27f709830928c9`. The clean existing repository

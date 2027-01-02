@@ -64,8 +64,6 @@ const routes = [
   '/perfumes/',
   '/desk-setup/',
   '/travel/',
-  '/projects/',
-  '/pringles.html',
 ];
 const sectionIds = [
   'about',
@@ -75,7 +73,6 @@ const sectionIds = [
   'perfumes',
   'tech',
   'travel',
-  'projects',
 ];
 function fileFor(pathname) {
   return join(
@@ -85,7 +82,7 @@ function fileFor(pathname) {
 }
 for (const route of routes)
   assert.ok(existsSync(fileFor(route)), `Missing route: ${route}`);
-for (const [i, route] of routes.slice(1, 9).entries()) {
+for (const [i, route] of routes.slice(1).entries()) {
   const doc = documentAt(fileFor(route));
   assert.equal(
     compact(doc.getElementById(sectionIds[i]).textContent),
@@ -105,32 +102,29 @@ for (const file of htmlFiles) {
   const doc = documentAt(file);
   const relative = file.slice(4).replace(/index\.html$/, '');
   const url = new URL(relative, 'https://abhishesh.com');
-  const legacy = file === 'dist/pringles.html';
-  if (!legacy) {
-    assert.equal(
-      doc.querySelectorAll('h1').length,
-      1,
-      `${file}: expected one h1`,
-    );
-    assert.ok(doc.querySelector('main'), `${file}: missing main landmark`);
-    assert.ok(
-      doc.querySelector('meta[name="description"]')?.getAttribute('content'),
-      `${file}: missing description`,
-    );
-    assert.equal(
-      doc.querySelector('link[rel="canonical"]')?.getAttribute('href'),
-      url.href,
-      `${file}: canonical mismatch`,
-    );
-    const ids = [...doc.querySelectorAll('[id]')].map((e) => e.id);
-    assert.equal(new Set(ids).size, ids.length, `${file}: duplicate IDs`);
-    for (const reference of doc.querySelectorAll('[aria-labelledby]'))
-      for (const id of reference.getAttribute('aria-labelledby').split(' '))
-        assert.ok(
-          doc.getElementById(id),
-          `${file}: invalid aria-labelledby ${id}`,
-        );
-  }
+  assert.equal(
+    doc.querySelectorAll('h1').length,
+    1,
+    `${file}: expected one h1`,
+  );
+  assert.ok(doc.querySelector('main'), `${file}: missing main landmark`);
+  assert.ok(
+    doc.querySelector('meta[name="description"]')?.getAttribute('content'),
+    `${file}: missing description`,
+  );
+  assert.equal(
+    doc.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+    url.href,
+    `${file}: canonical mismatch`,
+  );
+  const ids = [...doc.querySelectorAll('[id]')].map((e) => e.id);
+  assert.equal(new Set(ids).size, ids.length, `${file}: duplicate IDs`);
+  for (const reference of doc.querySelectorAll('[aria-labelledby]'))
+    for (const id of reference.getAttribute('aria-labelledby').split(' '))
+      assert.ok(
+        doc.getElementById(id),
+        `${file}: invalid aria-labelledby ${id}`,
+      );
   for (const element of doc.querySelectorAll(
     'a[href], img[src], script[src], link[href]',
   )) {
@@ -152,17 +146,10 @@ for (const file of htmlFiles) {
   for (const img of doc.querySelectorAll('img')) {
     const src = img.getAttribute('src');
     assert.ok(src, `${file}: empty image`);
-    if (src.startsWith('data:image/png;base64,'))
-      assert.equal(
-        Buffer.from(src.split(',')[1], 'base64').subarray(1, 4).toString(),
-        'PNG',
-        'Invalid embedded notebook PNG',
-      );
-    if (!legacy)
-      assert.ok(
-        img.hasAttribute('alt'),
-        `${file}: image missing alternative text`,
-      );
+    assert.ok(
+      img.hasAttribute('alt'),
+      `${file}: image missing alternative text`,
+    );
   }
 }
 const sitemap = read('dist/sitemap-0.xml');

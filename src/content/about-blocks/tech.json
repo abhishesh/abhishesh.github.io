@@ -8,9 +8,6 @@
       "text": "I am the documentation",
       "link": { "label": "context", "href": "https://www.youtube.com/watch?v=0RQtwftu92Y" }
     },
-    {
-      "text": "like discussing math & data",
-      "link": { "label": "exhibit A", "href": "/pringles.html" }
-    }
+    "like discussing math & data"
   ]
 }
